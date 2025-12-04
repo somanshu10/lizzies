@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Menu | Lizzie’s Place Coffee</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full menu for Lizzie’s Place Coffee – coffee, not coffee, specials, food, refreshers, bottled drinks, and more." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-bg: #0f1013;
+      --color-primary: #d9a68b;
+      --color-accent-soft: #fce8d4;
+      --color-text-main: #f7f7f7;
+      --color-text-muted: #b3b8c4;
+      --radius-lg: 22px;
+      --max-width: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #242633 0, #050509 48%, #020106 100%);
+      color: var(--color-text-main);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* HEADER / NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 6, 14, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 20%, #f2d3b1, #b5733f, #3b2416);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2b160c;
+      font-weight: 700;
+    }
+
+    .nav-title-main {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-title-sub {
+      font-size: 0.65rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-primary), #fce9d8);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(9, 10, 18, 0.85);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle-line {
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 4px 0 0 #fff, 0 -4px 0 0 #fff;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: flex;
+      }
+      header.nav-open {
+        background: rgba(5, 6, 14, 0.97);
+      }
+      header.nav-open .nav {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding-bottom: 0.9rem;
+      }
+      header.nav-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        margin-top: 0.8rem;
+      }
+    }
+
+    /* HERO */
+    .menu-hero {
+      padding: 3.4rem 0 2.4rem;
+      text-align: center;
+    }
+
+    .menu-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--color-text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .menu-hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--color-primary);
+    }
+
+    .menu-hero-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 2.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .menu-hero-title span {
+      background: linear-gradient(90deg, #fce8d4, #f7cba3, #c9804f);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .menu-hero-sub {
+      margin: 0.75rem auto 0;
+      max-width: 32rem;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    .menu-tags {
+      margin-top: 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .menu-tag {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 10, 18, 0.8);
+      color: var(--color-text-muted);
+    }
+
+    /* MENU LAYOUT */
+    main { flex: 1; }
+
+    .menu-wrapper {
+      padding-bottom: 3rem;
+    }
+
+    .menu-section {
+      margin-bottom: 2.8rem;
+    }
+
+    .menu-section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.6rem;
+    }
+
+    .menu-section-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .menu-section-note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) auto;
+      gap: 0.75rem;
+      padding: 0.75rem 0.3rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .menu-item-name {
+      font-size: 0.96rem;
+      font-family: "Poppins", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    .menu-item-price {
+      text-align: right;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-accent-soft);
+      white-space: nowrap;
+    }
+
+    .menu-note-small {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .back-row {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #fceeda, #c2804f 40%, #3c2314 90%);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #1f140b;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+    }
+
+    .back-btn:hover {
+      filter: brightness(1.03);
+    }
+
+    footer {
+      padding: 1.8rem 0 2.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .menu-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .menu-item {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+      .menu-item-price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-brand">
+          <div class="nav-logo">L</div>
+          <div>
+            <div class="nav-title-main">Lizzie’s Place</div>
+            <div class="nav-title-sub">Coffee · Bakery</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html" class="active">Menu</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="index.html#visit">Visit</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <div class="nav-toggle-line"></div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-hero">
+      <div class="container">
+        <div class="menu-hero-eyebrow">
+          <span class="menu-hero-dot"></span>
+          Full Menu · Lizzies Place Coffee, LLC · 754 Cox Creek Parkway, Florence, AL
+        </div>
+        <h1 class="menu-hero-title"><span>Our</span> Menu</h1>
+        <p class="menu-hero-sub">
+          All drinks, food, specials, and more – pulled from the full Plento menu and organized
+          into clear sections for guests.
+        </p>
+        <div class="menu-tags">
+          <span class="menu-tag">Coffee & Not Coffee</span>
+          <span class="menu-tag">Holiday Specials</span>
+          <span class="menu-tag">Fresh Food & Refreshers</span>
+          <span class="menu-tag">Bottled Drinks & Retail</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-wrapper">
+      <div class="container" id="menuRoot">
+        <!-- Sections will be rendered here by JS -->
+      </div>
+
+      <div class="back-row">
+        <a href="index.html" class="back-btn">
+          ← Back to Home
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Lizzie’s Place Coffee. All rights reserved.
+  </footer>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Mobile nav
+  const navToggle = document.querySelector(".nav-toggle");
+  const headerEl = document.querySelector("header");
+  if (navToggle) {
+    navToggle.addEventListener("click", () => {
+      headerEl.classList.toggle("nav-open");
+    });
+  }
+
+  // ---- MENU DATA (from your Plento page) ----
+  const menuSections = [
+    {
+      id: "coffee",
+      title: "Coffee",
+      note: "Espresso-based drinks, drip coffee, and Lizzies specials.",
+      items: [
+        { name: "Americano", price: "$2.50", desc: "Mix one part espresso with two parts water for a smoother, less intense espresso experience." },
+        { name: "Blondie", price: "$6.75", desc: "Lizzies special with caramel, white chocolate, and a freshly pulled espresso." },
+        { name: "Brown Sugar", price: "$5.75", desc: "Natural brown sugar, espresso, and oat milk combined into a smooth, silky Lizzies Signature drink." },
+        { name: "Brownie", price: "$6.75", desc: "Lizzies special with caramel, dark chocolate, and a freshly pulled espresso." },
+        { name: "Cafe Con Leche", price: "$5.50", desc: "Like a latte, but the milk is steamed to just before scalding for a different flavor profile." },
+        { name: "Cafe au lait", price: "$4.21", desc: "French-style latte made with brewed coffee instead of espresso." },
+        { name: "Cappucchino", price: "$4.75", desc: "Classic Italian cappuccino with two shots of espresso and thick, foamy milk." },
+        { name: "Cold Brew", price: "$4.00", desc: "Steeped for at least 12 hours with a blend of beans for a full yet smooth flavor." },
+        { name: "Cortado", price: "$4.25", desc: "Two parts espresso to one part foam – something like an inverted latte." },
+        { name: "Cuban 8 oz (Hot Only)", price: "$5.00", desc: "Four ounces of espresso, hot water, and sweet milk for a thicker, sweeter drink." },
+        { name: "Drip", price: "$3.00", desc: "Classic drip coffee in light or dark roast, or blended to your taste." },
+        { name: "Espresso", price: "$3.50", desc: "Four ounces of pure espresso, ground and brewed fresh to order." },
+        { name: "Frappe", price: "$5.75", desc: "Frozen drink available in Caramel, Mocha, or Vanilla with espresso and whipped cream." },
+        { name: "Golden Milk", price: "$6.75", desc: "Lizzie’s take on chai, using turmeric for health benefits – a more traditional Indian-style drink." },
+        { name: "Horchata (Coffee section)", price: "$3.00", desc: "Mexican-inspired latte made with in-house rice milk." },
+        { name: "Latte", price: "$4.75", desc: "Traditional latte – one part espresso, two parts steamed milk, light foam." },
+        { name: "Lizzies Almost Famous Nutella S’MoreMocha", price: "$6.75", desc: "Signature drink with Nutella®, marshmallow, and espresso." },
+        { name: "Macchiato", price: "$4.75", desc: "An upside-down latte with espresso added last for a subtle flavor shift." },
+        { name: "Marshmallow Mocha", price: "$6.75", desc: "Espresso, chocolate, and marshmallow in one decadent drink." },
+        { name: "Mocha", price: "$5.75", desc: "Standard latte with your choice of white or dark chocolate." },
+        { name: "Steamer", price: "$3.50", desc: "Steamed milk with no caffeine, topped with cinnamon." },
+        { name: "Vietnamese", price: "$5.50", desc: "Espresso, sweetened milk, and water for a tender, sweet espresso drink." },
+        { name: "1 Gallon Drip", price: "$15.00", desc: "A full gallon of drip coffee for when you’re really thirsty (or sharing!)." },
+        { name: "Drip Unlimited", price: "$7.30", desc: "Unlimited drip coffee (see café for details)." },
+        { name: "Catering 5", price: "$4.83", desc: "Catering coffee option (contact café for full catering info)." },
+        { name: "Refill (in store only)", price: "$0.92", desc: "In-store drip coffee refill." }
+      ]
+    },
+    {
+      id: "not-coffee",
+      title: "Not Coffee",
+      note: "Tea, lemonades, hot chocolate, and other non-coffee sips.",
+      items: [
+        { name: "Arnold Palmer", price: "$4.00", desc: "Half black tea, half sweet lemonade – a classic non-caffeinated blend." },
+        { name: "Herbal Berry Tea", price: "$4.25" },
+        { name: "Hibiscus Tea", price: "$4.25" },
+        { name: "Horchata", price: "$3.00", desc: "House rice-milk–based drink (also listed under Coffee)." },
+        { name: "Hot Chocolate", price: "$4.00", desc: "Real chocolate with steamed milk, topped with whipped cream." },
+        { name: "Hot Tea", price: "$0.00", desc: "Ask about available tea selections." },
+        { name: "Lemonade", price: "$4.00", desc: "Classic lemonade; often mixed with flavors like raspberry or lavender." },
+        { name: "Matcha", price: "$5.00" },
+        { name: "Peach Splash", price: "$4.00" },
+        { name: "Russian Refresher", price: "$4.50" },
+        { name: "Sweet Tea", price: "$4.25" },
+        { name: "Unsweet Tea", price: "$4.25" },
+        { name: "Pup Cup", price: "$0.00", desc: "A little treat for your pup." },
+        { name: "Piper Elderberry", price: "$2.50" },
+        { name: "Piper Front Porch", price: "$2.50" },
+        { name: "Piper Sassyfrass Strawberry", price: "$2.50" },
+        { name: "Piper Springdrop", price: "$2.50" },
+        { name: "Piper Strawberry Shindig", price: "$2.50" }
+      ]
+    },
+    {
+      id: "holiday-specials",
+      title: "Current Holiday Specials",
+      note: "Limited-time drinks and treats.",
+      items: [
+        { name: "Santa’s Fav Cookie", price: "$5.75" },
+        { name: "Snow Cream", price: "$5.25" },
+        { name: "White Christmas Mocha", price: "$6.52" },
+        { name: "Berry Spicy Cobbler", price: "$4.17" },
+        { name: "Apple Pie Chai", price: "$5.99" },
+        { name: "Candied Almonds", price: "$5.25" },
+        { name: "Bananarama", price: "$5.73" }
+      ]
+    },
+    {
+      id: "fresh-food",
+      title: "Fresh Food",
+      note: "Baked items, breakfast bites, and simple meals.",
+      items: [
+        { name: "Baked Items", price: "$0.00", desc: "Variety of in-house baked goods, baked every few days." },
+        { name: "Egg Bites", price: "$0.00", desc: "Freshly made egg bites – they may look different, but taste amazing." },
+        { name: "Overnight Oats", price: "$0.00", desc: "Oats, a touch of sugar, and toppings for a hearty breakfast or snack." },
+        { name: "Protein Bites", price: "$0.00", desc: "Handmade peanut butter protein bites with assorted mix-ins." },
+        { name: "Protein Bowls", price: "$0.00", desc: "High-protein tri-color quinoa bowls in various styles." },
+        { name: "Sandwiches", price: "$0.00", desc: "A rotation of sandwiches for a simple, tasty lunch." },
+        { name: "Lizzies Experimental", price: "$1.56", desc: "A surprise treat – brownie, cookie, or something else today!" },
+        { name: "Choc covered espresso beans", price: "$3.65", desc: "Bag of mixed chocolate-covered espresso beans." },
+        { name: "Bagel", price: "$4.17" }
+      ]
+    },
+    {
+      id: "refreshers",
+      title: "Refreshers",
+      note: "Cold, fun, and flavorful drinks.",
+      items: [
+        { name: "Blackberry Cobbler", price: "$4.00" },
+        { name: "Blueberries & Cream", price: "$4.00" },
+        { name: "Butterbeer", price: "$4.00" },
+        { name: "Make Your Own", price: "$4.00", desc: "Build your own refresher flavor combo." },
+        { name: "Mayan Lemonade", price: "$4.25" },
+        { name: "Peaches & Cream", price: "$4.00" },
+        { name: "Root Beer Float", price: "$6.50" },
+        { name: "Strawberries & Cream", price: "$4.00" },
+        { name: "Sweet Mojito", price: "$6.50" },
+        { name: "Pina Colada", price: "$4.17" },
+        { name: "Meal Replacement Shake (32 oz)", price: "$9.38" },
+        { name: "Vitali-T", price: "$8.00" },
+        { name: "Chocoberry Power Milk", price: "$7.00" },
+        { name: "PBB - Peanut Butter and Berries", price: "$6.51" },
+        { name: "Pixie Stick", price: "$5.21" }
+      ]
+    },
+    {
+      id: "bottled-drinks",
+      title: "Bottled Drinks",
+      note: "Energy drinks, sodas, vitamin waters, and more.",
+      items: [
+        { name: "Energy Red Bull (12 oz)", price: "$4.17" },
+        { name: "Energy Red Bull (8 oz)", price: "$3.13" },
+        { name: "Energy Red Bull SugarFree (8 oz)", price: "$2.08" },
+        { name: "Alani Nu Pink Slush (12 oz)", price: "$5.00" },
+        { name: "Alani Nu Orange Kiss (12 oz)", price: "$5.00" },
+        { name: "Alani Nu Orange Kiss (8 oz)", price: "$3.13" },
+        { name: "Alani Nu Juice Peach (8 oz)", price: "$3.00" },
+        { name: "Alani Nu Cherry Twist (12 oz)", price: "$5.21" },
+        { name: "Alani Nu Cherry Slush (8 oz)", price: "$3.13" },
+        { name: "Alani Nu Watermelon Wave (12 oz)", price: "$5.21" },
+        { name: "Soda Coke (12 oz)", price: "$2.08" },
+        { name: "Soda Sprite (12 oz)", price: "$2.08" },
+        { name: "Soda Boylan Grape (12 oz)", price: "$2.08" },
+        { name: "Soda Dr Pepper (12 oz)", price: "$2.08" },
+        { name: "Soda Boylan Ginger Ale (12 oz)", price: "$2.08" },
+        { name: "Soda Boylan Orange (12 oz)", price: "$2.08" },
+        { name: "Water Vitamin Water Energy (20 oz)", price: "$2.00" },
+        { name: "Water Vitamin Water XXX (20 oz)", price: "$2.08" },
+        { name: "Water Vitamin Water Power-C (20 oz)", price: "$2.08" },
+        { name: "Alani Nu Pumpkin Cream (12 oz)", price: "$5.00" },
+        { name: "Alani Nu Witches Brew (12 oz)", price: "$5.21" },
+        { name: "Dirty Sodas", price: "$5.21" },
+        { name: "Bottled Drinks Boylan Cream Soda", price: "$2.08" },
+        { name: "Bottled Drinks Vitamin Water Elevate", price: "$2.08" },
+        { name: "Bottled Drinks Ice Water", price: "$0.00" },
+        { name: "Alani Nu Winter Wonderland (12 oz)", price: "$5.21" },
+        { name: "Alani Nu Winter Wonderland (8 oz)", price: "$3.13" }
+      ]
+    },
+    {
+      id: "packaged-food",
+      title: "Packaged Food",
+      note: "Grab-and-go snacks and sweets.",
+      items: [
+        { name: "Boxed Snacks Junior Mints", price: "$2.08" },
+        { name: "Boxed Snacks Bottle Caps", price: "$2.08" },
+        { name: "Boxed Snacks Dentyne Ice", price: "$2.00" },
+        { name: "Boxed Snacks Buncha Crunch", price: "$2.00" },
+        { name: "Boxed Snacks Cliff Bar", price: "$2.00" },
+        { name: "Boxed Snacks Luna Bar", price: "$2.00" },
+        { name: "Boxed Snacks Rip Van Wafflen Snickerdoodle", price: "$2.00" },
+        { name: "Boxed Snacks Rip Van Wafflen Caramel", price: "$2.00" },
+        { name: "Boxed Snacks That’s It Bar (GF)", price: "$2.00" },
+        { name: "Boxed Snacks Sour Patch Kids", price: "$2.00" },
+        { name: "Boxed Snacks GoodHope Cookies n Cream (GF)", price: "$3.50" },
+        { name: "Boxed Snacks GoodHope S’More Cookie (GF)", price: "$3.50" },
+        { name: "Boxed Snacks GoodHope Choc Chip Cookie (GF)", price: "$3.50" },
+        { name: "Boxed Snacks Motts Fruit Pieces (7 ea)", price: "$0.50" },
+        { name: "Chips, grab bag", price: "$1.04" },
+        { name: "Crispy Chocolate Halloween", price: "$1.56" },
+        { name: "Nerds Rope-Halloween", price: "$2.08" },
+        { name: "Packaged Food", price: "$0.00" }
+      ]
+    },
+    {
+      id: "gift-cards",
+      title: "Gift Cards",
+      note: "Digital or physical gift cards.",
+      items: [
+        { name: "Gift card $5", price: "$5.00" },
+        { name: "$25 Gift Card", price: "$26.08" },
+        { name: "$50 Gift Card", price: "$52.15" },
+        { name: "$75 Gift Card", price: "$78.23" },
+        { name: "$100 Gift Card", price: "$104.30" },
+        { name: "Customer Gift Card", price: "$0.00" }
+      ]
+    },
+    {
+      id: "merch",
+      title: "Merch",
+      note: "Coffee beans, apparel, and branded accessories.",
+      items: [
+        { name: "Sumatra Whole Beans (12 oz)", price: "$0.00" },
+        { name: "Espresso Whole Beans (12 oz)", price: "$18.00" },
+        { name: "Sumatra Ground (12 oz)", price: "$20.00" },
+        { name: "Espresso Ground (12 oz)", price: "$20.00" },
+        { name: "Hat", price: "$15.00" },
+        { name: "Magnet", price: "$3.00" },
+        { name: "Mousepad", price: "$10.00" },
+        { name: "Sticker, large, Lizzies", price: "$2.00" },
+        { name: "Sticker, small", price: "$0.50" },
+        { name: "Tumbler", price: "$20.00" },
+        { name: "Russian Refresher Powder", price: "$20.86" },
+        { name: "Notebook", price: "$15.63" },
+        { name: "T-Shirt BellaCanva Small", price: "$20.84" },
+        { name: "T-Shirt VinylPrint Small", price: "$20.00" },
+        { name: "T-Shirt BellaCanva Medium", price: "$20.84" },
+        { name: "T-Shirt VinylPrint Medium", price: "$20.84" },
+        { name: "T-Shirt BellaCanva Large", price: "$20.00" },
+        { name: "T-Shirt VinylPrint Large", price: "$20.00" },
+        { name: "T-Shirt VinylPrint XL", price: "$20.00" },
+        { name: "T-Shirt BellaCanva XL", price: "$20.00" },
+        { name: "LZ100 Assorted Keychains", price: "$2.08" }
+      ]
+    },
+    {
+      id: "retail-art",
+      title: "Retail, Art & More",
+      note: "Bath & body, candles, ceramics, jewelry, glasswork, wall art, woodwork, plushies, novels, and more are available in-store. The full list is extensive; ask a barista or browse the shelves.",
+      items: [
+        { name: "Bath and Body", price: "", desc: "HH- and HE- series items in various styles and sizes." },
+        { name: "Candles", price: "", desc: "RM- and CC- series candles in many scents and sizes." },
+        { name: "Ceramics & Pottery", price: "", desc: "DG- series handcrafted bowls, cups, urns, and more." },
+        { name: "Glasswork", price: "", desc: "LG- series glass art and decorative pieces." },
+        { name: "Jewelry", price: "", desc: "HH-, TH-, LG-, and WF-series jewelry pieces." },
+        { name: "Wall Art", price: "", desc: "CB-, LJ-, YY-, ST-, LP-, and LG-series framed art and pieces." },
+        { name: "Woodwork", price: "", desc: "VB-, AH-, and HE-series wood pieces and décor." },
+        { name: "Plushies", price: "", desc: "DL- series plush toys and characters." },
+        { name: "Novels", price: "", desc: "AS01 and more – books and printed works." }
+      ]
+    }
+  ];
+
+  // ---- RENDER FUNCTION ----
+  function renderMenu(sections) {
+    const root = document.getElementById("menuRoot");
+    sections.forEach(section => {
+      const sectionEl = document.createElement("section");
+      sectionEl.className = "menu-section";
+      sectionEl.id = section.id;
+
+      sectionEl.innerHTML = `
+        <div class="menu-section-header">
+          <h2 class="menu-section-title">${section.title}</h2>
+          ${section.note ? `<p class="menu-section-note">${section.note}</p>` : ""}
+        </div>
+        <div class="menu-items">
+          ${section.items.map(item => `
+            <div class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">${item.name}</div>
+                ${item.desc ? `<div class="menu-item-desc">${item.desc}</div>` : ""}
+              </div>
+              <div class="menu-item-price">${item.price || ""}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      root.appendChild(sectionEl);
+    });
+  }
+
+  renderMenu(menuSections);
+</script>
+</body>
+</html>
